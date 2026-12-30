@@ -26,9 +26,25 @@ h1 .sq{display:inline-grid;grid-template-columns:1fr 1fr;width:.8em;height:.8em;
 h1 .sq i:nth-child(1){background:var(--alT)}h1 .sq i:nth-child(2){background:var(--arT)}h1 .sq i:nth-child(3){background:var(--llT)}h1 .sq i:nth-child(4){background:var(--lrT)}
 .lede{text-align:center;color:var(--mute);margin:0 auto 10px;max-width:62ch}
 </style>
+<style>
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+#lock .box{background:var(--paper);border-radius:22px;box-shadow:0 10px 40px rgba(60,40,20,.08);padding:34px 28px;max-width:420px;width:100%;text-align:center}
+#lock .sq{display:inline-grid;grid-template-columns:1fr 1fr;width:56px;height:56px;border-radius:10px;overflow:hidden;margin-bottom:14px}
+#lock .sq i:nth-child(1){background:var(--alT)}#lock .sq i:nth-child(2){background:var(--arT)}#lock .sq i:nth-child(3){background:var(--llT)}#lock .sq i:nth-child(4){background:var(--lrT)}
+#lock h2{font:700 26px "Libre Baskerville",serif;margin:0 0 6px}
+#lock p{color:var(--mute);margin:0 0 18px}
+#lock input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-size:18px}
+#lock button{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
+#lockMsg{min-height:1.5em;margin:12px 0 0!important;color:#b44!important}
+</style>
+<div id="lock"><div class="box"><div class="sq"><i></i><i></i><i></i><i></i></div>
+<h2>The QOTD Compass</h2><p>Enter the key to open it.</p>
+<form id="lockForm"><input id="lockKey" type="password" autocomplete="off" aria-label="Key" autofocus><button type="submit">Open</button></form>
+<p id="lockMsg" role="status"></p></div></div>
+<div id="app" hidden>
 <div class="sheet">
 <h1><span class="sq"><i></i><i></i><i></i><i></i></span>The QOTD Compass</h1>
-<p class="lede">Where the Jacopist QOTD regulars sit, based on everything they argued in threads #1 to #32. Names are shown only for members who have agreed to be on it. Click a name or dot to see why. Drag a dot to move someone.</p>
+<p class="lede">Where the Jacopist QOTD regulars sit, based on everything they argued in threads #1 to #32. Click a name or dot to see why. Drag a dot to move someone.</p>
 
 <style>
 .chart{position:relative}
@@ -39,8 +55,6 @@ h1 .sq i:nth-child(1){background:var(--alT)}h1 .sq i:nth-child(2){background:var
 .bar button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
 .bar button:hover{border-color:var(--mute)}
 .bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.keybox{max-width:620px;margin:14px auto 0;border:1.5px solid var(--line);border-radius:14px;padding:4px 16px 12px;background:#fff}
-.keybox textarea{width:100%;min-height:70px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;font-size:14px;color:var(--mute);margin:12px 0 0}
 .key span{display:inline-flex;align-items:center;gap:8px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink)}
@@ -99,41 +113,17 @@ textarea{min-height:90px;resize:vertical}
 <div id="grid"></div>
 </div>
 </div>
-<p class="note">Your dot comes from your real test. Everyone else is my estimate from QOTD threads #1 to #32, not their own answers. Changes save in this browser. Names are shown only for members who have agreed to be on it.</p>
+<p class="note">Your dot comes from your real test. Everyone else is my estimate from QOTD threads #1 to #32, not their own answers. Changes save in this browser. Keep this among the mods.</p>
+</div>
 </div>
 
 <script>
-{
-const DEF=[
-{id:"p01",n:"Jaxxy",x:-4.25,y:-8.05,c:"fact",m:319,t:"Your real political compass result. You're more libertarian than anyone else here: a 'leave people alone' leftie rather than a 'the state should fix it' one."},
-{id:"p02",n:"Member 1",x:-8,y:-3,c:"high",m:0,t:""},
-{id:"p03",n:"Member 2",x:-7,y:-4,c:"high",m:0,t:""},
-{id:"p04",n:"Member 3",x:-6,y:-4,c:"high",m:0,t:""},
-{id:"p05",n:"Member 4",x:-7,y:-1,c:"mid",m:0,t:""},
-{id:"p06",n:"Member 5",x:-6,y:0,c:"mid",m:0,t:""},
-{id:"p07",n:"Member 6",x:-5,y:-5,c:"high",m:0,t:""},
-{id:"p08",n:"Member 7",x:-4,y:0.5,c:"mid",m:0,t:""},
-{id:"p09",n:"Member 8",x:-6,y:2,c:"mid",m:0,t:""},
-{id:"p10",n:"Member 9",x:-3,y:-3,c:"low",m:0,t:""},
-{id:"p11",n:"Member 10",x:-1,y:-3,c:"mid",m:0,t:""},
-{id:"p12",n:"Member 11",x:-2,y:-2,c:"low",m:0,t:""},
-{id:"p13",n:"Member 12",x:0.5,y:-2,c:"mid",m:0,t:""},
-{id:"p14",n:"Member 13",x:0,y:4.5,c:"high",m:0,t:""},
-{id:"p15",n:"Member 14",x:1,y:5.5,c:"high",m:0,t:""},
-{id:"p16",n:"Member 15",x:0.5,y:3.5,c:"mid",m:0,t:""},
-{id:"p17",n:"Member 16",x:5,y:-2,c:"high",m:0,t:""},
-{id:"p18",n:"Member 17",x:3,y:-2.5,c:"high",m:0,t:""},
-{id:"p19",n:"Member 18",x:3,y:0,c:"low",m:0,t:""},
-{id:"p20",n:"Member 19",x:2,y:1,c:"low",m:0,t:""}
-];
-const KEY="jacopist-compass-public-v1", NKEY="jacopist-compass-names";
-let NAMES={};
-try{NAMES=JSON.parse(localStorage.getItem(NKEY))||{}}catch(e){}
-const applyNames=arr=>arr.map(p=>NAMES[p.id]?{...p,n:NAMES[p.id].n,t:NAMES[p.id].t,m:NAMES[p.id].m}:p);
+function startApp(DEF){
+
+const KEY="jacopist-compass-v3";
 let P, sel=0, big=false, drag=null, layout=null;
 try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(P)) P=JSON.parse(JSON.stringify(DEF));
-P=applyNames(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const $=i=>document.getElementById(i), svg=$("svg");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -232,8 +222,24 @@ $("cAll").addEventListener("click",()=>setBig(false)); $("cBig").addEventListene
 $("add").addEventListener("click",()=>{P.push({n:"New member",x:0,y:0,c:"mid",m:0,t:""}); sel=P.length-1; save(); draw(true); $("edit").open=true; $("fname").focus(); $("fname").select();});
 const twoTap=(id,label,fn)=>$(id).addEventListener("click",e=>{const b=e.currentTarget; if(b.dataset.sure){delete b.dataset.sure; b.textContent=label; fn();} else {b.dataset.sure=1; b.textContent="Click again to confirm"; setTimeout(()=>{delete b.dataset.sure; b.textContent=label;},3000);}});
 twoTap("del","Remove",()=>{P.splice(sel,1); sel=0; save(); draw(true);});
-twoTap("reset","Reset",()=>{P=applyNames(JSON.parse(JSON.stringify(DEF))); sel=0; save(); draw(true);});
+twoTap("reset","Reset",()=>{P=JSON.parse(JSON.stringify(DEF)); sel=0; save(); draw(true);});
 draw(true);
+}
+</script>
+<script>
+{
+const B={"s": "YSWxeuSKdFbFilX4Jf/nlg==", "i": "dM9COovcu25F/Oj9", "c": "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", "n": 600000};
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function unlock(pass){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(B.s),iterations:B.n,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(B.i)},k,b64(B.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const f=document.getElementById("lockForm"), msg=document.getElementById("lockMsg");
+f.addEventListener("submit",async e=>{e.preventDefault(); msg.textContent="Checking…";
+  try{const d=await unlock(document.getElementById("lockKey").value); document.getElementById("lock").remove(); document.getElementById("app").hidden=false; startApp(d);}
+  catch(err){msg.textContent="Wrong key. Try again."; document.getElementById("lockKey").select();}});
 }
 </script>
 </body>
